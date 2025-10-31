@@ -1,0 +1,167 @@
+<style>
+    body {
+      background: linear-gradient(360deg, #99004C, #660033);
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    .upload-box {
+      width: 150px;
+      height: 150px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      margin-left: 160px;
+      position: relative;
+      overflow: hidden;
+      background-color: white;
+      cursor: pointer;
+    }
+
+    .upload-box input[type="file"] {
+      opacity: 0;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .upload-box .label {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #555;
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .upload-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none; 
+    }
+
+    .label.sm-9 {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }  
+
+    h1, h2, h3 {
+      font-size: 30px;
+      font-color: #FFF;
+      text-align: center;
+      margin: 0;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 25px;
+      background: linear-gradient(480deg, #FF99CC, #FF007F);
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    form div {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .card {
+      width:150px;
+      margin-left: 165px;
+    }
+
+    .btn-primary {
+      width: 140px;
+      margin-right: 0px;
+    }
+
+    label {               
+      font-weight: bold;
+      text-align: left;          
+      margin-right: 15px;
+      width: 150px;         
+    }
+
+    label[for="studentImage"] {
+      padding-top: 25px; 
+    }
+
+    input[type="text"],
+    input[type="file"],
+    input[type="email"],
+    input[type="date"],
+    select {
+      flex: 1px;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    .small-box {
+      width: 150px;
+      flex: none;
+    }
+
+    .medium-box {
+      width: 200px;
+      flex: none;
+    }
+
+    .gender-group {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .gender-group label {
+      font-weight: bold;
+      margin-right: 10px;
+      width: 140px;
+    }
+  
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+
+    label.inline {
+      width: auto;                
+      text-align: left;
+      margin-right: 10px;
+      font-weight: normal;
+    }
+
+    .button-container {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #666;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      margin: 0 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #ccc;
+      margin: 20px 0;
+    }
+
+    
+    

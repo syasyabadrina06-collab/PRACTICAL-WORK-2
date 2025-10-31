@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Registration Form</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" 
+crossorigin="anonymous">
+
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<h1><strong>Politeknik Kuching Sarawak</strong></h1>
+<h2>Student Registration Form</h2>
+
+<form id="studentForm">
+
+<label class=>Student Image:</label>
+<div class="upload-box">
+  <span class="label">Browse...</span>
+  <input type="file" accept="image/*" onchange="previewImage(event)">
+  <img id="preview">
+</div>
+
+<script>
+function previewImage(event) {
+  const file = event.target.files[0];
+  const preview = document.getElementById('preview');
+  const label = document.querySelector('.label');
+
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+      label.style.display = 'none';
+    }
+    reader.readAsDataURL(file);
+  }
+}
+</script>
+
+
+    <div class="mb-3">
+  <label>Student Name:</label>
+  <input type="text" class="form-control" id="FullName" 
+         placeholder="Full Name" 
+         onchange="toCaps(this)">
+</div>
+
+<script>
+function toCaps(element) {
+  element.value = element.value.toUpperCase();
+}
+</script>
+
+<div class="mb-3">
+  <label>Father's Name:</label>
+  <input type="text" class="form-control" id="FatherName" 
+         placeholder="Father's Full Name" 
+         onchange="toCaps(this)">
+</div>
+
+<script>
+function toCaps(element) {
+  element.value = element.value.toUpperCase();
+}
+</script>
+
+
+   <div class="mb-3">
+  <label>Mother's Name:</label>
+  <input type="text" class="form-control" id="MotherName" 
+         placeholder="Mother's Full Name" 
+         onchange="toCaps(this)">
+</div>
+
+<script>
+function toCaps(element) {
+  element.value = element.value.toUpperCase();
+}
+</script>
+
+
+   
+    <div class="gender-group">
+	<label>Gender:</label>
+    <div>
+    <input type="radio" id="male" name="gender" value="Male" required>
+    <label for="male" class="inline">Male</label>
+    <input type="radio" id="female" name="gender" value="Female" required>
+    <label for="female" class="inline">Female</label>
+	</div>
+</div>
+    
+    <div>
+    <label for="dob">Date of Birth:</label>
+    <input type="date" class="form-control small-box" id="dob" name="dob" required>
+  </div>
+
+<div class="mb-3">
+        <label>Email:</label>
+        <input type="email" class="form-control" placeholder="email@gmail.com" id="email" onfocus="focusEmail(this)"  onblur="showBlur(this)">
+    </div>
+    
+
+    <div class="mb-3">
+  	<label for="level" class="form-label">Level:</label>
+  	<select class="small-box" id="level">
+    <option value="Diploma">Diploma</option>
+    <option value="Master">Master</option>
+    <option value="PhD">PhD</option>
+  </select>
+</div>
+
+<div class="mb-3">
+    <label for="Department" class="form-label">Department:</label>
+    <select class="medium-box" id="department">
+    <option value="Computer Engineering">Computer Engineering</option>
+    <option value="Public Administration">Public Administration</option>
+    <option value="Accountancy">Accountancy</option>
+  </select>
+</div>
+
+<div class="mb-3">
+        <label>Tel/Mobile:</label>
+        <input type="text" id="mobile" class="form-control" placeholder="011-xxx-xxx" onblur="validatePhone(this)">
+</div>
+
+<hr>    
+    <h3>Address</h3>
+
+    <div class="mb-3">
+        <label for="postcode">State:</label>
+        <select id="postcode" class="form-control">
+            <option value="">State</option>
+            <option value="Kuala Lumpur">Kuala Lumpur</option>
+            <option value="Selangor">Selangor</option>
+            <option value="Terengganu">Terengganu</option>
+            <option value="Perak">Perak</option>
+            <option value="Pahang">Pahang</option>
+            <option value="Kelantan">Kelantan</option>
+            <option value="Johor">Johor</option>
+            <option value="Perlis">Perlis</option>
+            <option value="Kedah">Kedah</option>
+            <option value="Negeri Sembilan">Negeri Sembilan</option>
+            <option value="Melaka">Melaka</option>
+            <option value="Sabah">Sabah</option>
+            <option value="Sarawak">Sarawak</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="city">City:</label>
+        <input type="text" id="city" class="form-control" placeholder="City">
+    </div>
+
+    <div class="mb-3">
+        <label for="postcode">Postcode:</label>
+        <select id="postcode" class="form-control">
+            <option value="">Postcode</option>
+            <option value="93000">93000</option>
+            <option value="93050">93050</option>
+            <option value="93500">93500</option>
+        </select>
+    </div>
+
+    <div class="button-container">
+        <button type="submit">Register</button>
+        <button type="reset">Reset</button>
+    </div>
+</form>
+
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="successModalLabel">Registration Successful</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Your details have been saved!
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+ integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+ crossorigin="anonymous"></script>
+
+    <script>
+document.getElementById("studentForm").addEventListener("submit", function(event) {
+  event.preventDefault(); 
+  var myModal = new bootstrap.Modal(document.getElementById('successModal'));
+  myModal.show();
+});
+</script>
+</body>
+</html>
+
+
+
+
+	
+
+
+
